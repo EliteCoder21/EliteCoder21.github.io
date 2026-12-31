@@ -33,7 +33,7 @@ The fix was a continuous, differentiable channel: every agent broadcasts a key a
 
 ## The speed work was half the project
 
-Training runs **1,024 games at once**, each agent a row of one big tensor, with `torch.compile` fusing the sensors and physics into a few GPU kernels. That's about 1.5 million agent-steps per second before the network, and a full training iteration takes around 7.5 seconds on my DGX Spark. A few things I learned the hard way:
+Training runs **1,024 games at once**, each agent a row of one big tensor, with `torch.compile` fusing the sensors and physics into a few GPU kernels. On my DGX Spark I measured about 1.1 million agent-steps per second for the simulation alone and 500,000 with policy inference. A full training iteration takes around 7.5 seconds. A few things I learned the hard way:
 
 - `torch.compile` made the ray-marching sensors about 40 times faster than eager PyTorch.
 - A shared pool of bullet slots let team 0 grab them first and quietly biased every game. Each agent owns its slots now.

@@ -32,7 +32,7 @@ The goal is to see how much coordinated strategy (squads, base defense, sieges, 
 
 ## Engineering
 
-- **1,024 games at once.** Every agent of every game is one row of a single tensor, and `torch.compile` fuses sensors and physics into a handful of GPU kernels, reaching roughly 1.5 million agent-steps per second before the network.
+- **1,024 games at once.** Every agent of every game is one row of a single tensor, and `torch.compile` fuses sensors and physics into a handful of GPU kernels, reaching about 1.1 million agent-steps per second for simulation alone and 500,000 with policy inference on the DGX Spark.
 - **Recurrent PPO** with backpropagation through time over whole-game minibatches, bf16, and a training iteration of about 7.5 seconds on an NVIDIA DGX Spark (GB10).
 - **Opponent pool.** A quarter of games use a frozen past snapshot or the scripted raider so the policy cannot forget older styles.
 - **Live viewer.** A pygame viewer reloads weights as they train and lets you take over any tank in top-down or raycast first-person mode.
